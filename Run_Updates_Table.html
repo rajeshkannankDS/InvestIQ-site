@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InvestIQ — Run Trigger Updates Table</title>
+<style>
+:root{--bg:#0f1420;--panel:#161d2e;--panel2:#1c2438;--ink:#e8ecf5;--muted:#9aa7bd;--line:#2a3450;--acc:#4da3ff;--good:#2ecc8f;--warn:#f5b83d;--bad:#ff6b6b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:13px}
+.wrap{max-width:1080px;margin:0 auto;padding:34px 22px}
+a{color:var(--acc);text-decoration:none;font-weight:600}
+a:hover{text-decoration:underline}
+h1{margin:0 0 12px;font-size:28px;letter-spacing:.3px}
+h2{margin:20px 0 8px;font-size:20px;color:var(--acc)}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;font-size:12.4px}
+th{background:var(--panel2);color:#a8d1ff;font-size:12px;text-align:left;text-transform:uppercase}
+tr:nth-child(even) td{background:var(--panel2)}
+.empty{color:var(--muted);font-style:italic}
+footer{margin-top:24px;border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:12.4px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Run Trigger Updates Table</h1>
+
+<p class="empty">Given a run keyword, this table tells you exactly which updates fire in the system. The agents (`equity-analyst`, `mutual-fund-analyst`) read this table to emit the correct `kind` codes and `write_html.py` / `holdings_calc.py` flags.</p>
+
+<h2>1. Equity — Run Keyword → Updates</h2>
+<table>
+  <thead>
+    <tr><th>Keyword</th><th>Task</th><th>Updates That Happen</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>EQUITY holding monthly run</td><td>Task B</td><td>
+      <ul>
+        <li>Refresh CMP per stock from Screener (05-Nov-2026 close or latest)</li>
+        <li>Re-read news/results into report sections</li>
+        <li>Re-affirm or change verdict & score (7-section scorecard)</li>
+        <li>Append dated row (dd-Mmm-yyyy) to journal in tab9 (Equity Forge hub)</li>
+        <li>Update hub stock cards: CMP, verdict, decision badge</li>
+        <li>Refresh holdings: `holdings_calc.py --write-calc` adds month's trades; `write_html.py` recomputes tab0 Position status cards, tabT Transactions, hub Dashboard</li>
+        <li>Append CMP row to hub CMP Updates timeline (one row per stock: Date | CMP | Δ vs prev | Δ% | Day% | Note/Source)</li>
+        <li>If portfolio-status changed (Holding ↔ Candidate): update header badge, tab0 card chip, hub `#stockSel` option code (3rd pipe field), decision-line wording</li>
+      </ul>
+    </td></tr>
+    <tr><td>EQUITY CMP update only</td><td>Task C</td><td>
+      <ul>
+        <li>Pull latest close + price-date per stock from Screener</li>
+        <li>Update `PRICE_DATE` + `CMPS` in `holdings_calc.py` config</li>
+        <li>`write_html.py` recomputes current value/P&L on all pages (units/avg cost/invested stay as-is)</li>
+        <li>Append CMP row to hub CMP Updates timeline (Date | CMP | Δ vs prev row | Δ% | Day% | Note/Source)</li>
+        <li>Hub stock-card CMP + price date updated; report header CMP/date label updated</li>
+        <li>Scores, verdicts, decision lines, badges: STAY untouched</li>
+        <li>No news/results re-read, no re-score, no transaction changes</li>
+      </ul>
+    </td></tr>
+    <tr><td>EQUITY new report (Task A)</td><td>Task A</td><td>
+      <ul>
+        <li>Create report from template (12-tab shell, glossary, topnav, print CSS, viewbox, KPI cards)</li>
+        <li>Pull Screener consolidated data; fix price date</li>
+        <li>Fill all 10 sections + glossary terms (add new jargon once to shared glossary.js)</li>
+        <li>Score 7 sections → composite → verdict per rubric (8-10 excellent, 6-8 ACCUMULATE, 4-6 WATCHLIST, <4 AVOID)</li>
+        <li>Write one concrete decision line + next-review date; list VERIFY gaps</li>
+        <li>Word decision line by status: HOLDING = monthly action (continue SIP / pause / tranche); CANDIDATE = entry action (trigger, "buy only if" conditions, review date)</li>
+        <li>Report header badge: HOLDING → `<span class="badge buy">Portfolio status: HOLDING - invested monthly</span>`; CANDIDATE → `<span class="badge risk">Portfolio status: CANDIDATE - no position, under analysis</span>`</li>
+        <li>Tab0 Position status card (HOLDING) or Entry Plan card (CANDIDATE)</li>
+        <li>Register in `Equity_Forge.html`: add `#stockSel` `<option></option>` coded `NAME | CAP | STATUS`</li>
+        <li>Add same option to `#stockSel` in every other report page for cross-navigation</li>
+        <li>Wire into holdings flow: add to `holdings_calc.py` (`STOCK_MAP`, `HUB_ORDER`, `CMPS` + `PRICE_DATE`); enter trades in `Holding_stocks.xlsx`; run `holdings_calc.py --write-calc`; run `write_html.py`</li>
+        <li>Append baseline journal row (Entry #1, dated) to that stock's timeline in `Equity_Forge.html`</li>
+        <li>QA checklist + publish approval-gated to APP</li>
+      </ul>
+    </td></tr>
+    <tr><td>EQUITY new trade entry</td><td>Task B / C</td><td>
+      <ul>
+        <li>User reports a trade; enter in `Equity\Holding_stocks.xlsx` Sheet1 (Date · Type · Stock · Buy/Sell · Quantity · Price · Invested)</li>
+        <li>`holdings_calc.py --write-calc` rebuilds Calc sheet (adds new stock row if needed)</li>
+        <li>`write_html.py` recomputes all generated blocks: tab0 Position status cards, tabT Transactions panels, hub Dashboard + Transactions</li>
+        <li>CMP/date labels stay as-is; current value, P&L recompute from new CMPS</li>
+        <li>If new stock implies a status change (HOLDING ↔ Candidate): stop and confirm with user before touching badges/chips</li>
+        <li>Append CMP row to hub CMP Updates timeline only if the run also includes a CMP refresh</li>
+      </ul>
+    </td></tr>
+    <tr><td>EQUITY portfolio-status change</td><td>Any task</td><td>
+      <ul>
+        <li>Holding ↔ Candidate: update header badge (HOLDING → risk / CANDIDATE → buy badge)</li>
+        <li>Update tab0 Position status card ↔ Entry Plan card</li>
+        <li>Update hub stock card chip: `.stb.st-hold` (green) ↔ `.stb.st-cand` (amber)</li>
+        <li>Update `#stockSel` option code: 3rd pipe field `H` <-> `C`</li>
+        <li>Update decision-line wording: monthly action vs entry action</li>
+        <li>Record change in journal decision text (new dated row only — never retro-edit old rows)</li>
+        <li>Scores, verdicts, CMP/date: STAY untouched</li>
+      </ul>
+    </td></tr>
+    <tr><td>EQUITY config change</td><td>Setup</td><td>
+      <ul>
+        <li>Update `PRICE_DATE`, `CMPS`, `STOCK_MAP`, `HUB_ORDER` in `holdings_calc.py`</li>
+        <li>Add a new stock to the hub `#stockSel`</li>
+        <li>Add a new stock to `holdings_calc.py` config</li>
+        <li>Rename a tab label (visible text only; `data-t` ids unchanged)</li>
+      </ul>
+    </td></tr>
+  </tbody>
+</table>
+
+<h2>2. Mutual Fund — Run Keyword → Updates</h2>
+<table>
+  <thead>
+    <tr><th>Keyword</th><th>Task</th><th>Updates That Happen</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>MF monthly run</td><td>Task B</td><td>
+      <ul>
+        <li>Refresh NAV per fund from Value Research Online (NAV as on date)</li>
+        <li>Re-read news/results into report sections</li>
+        <li>RE-PICK peers; re-score the 9 sections; re-rank tabP (peers) and tabR (6M momentum)</li>
+        <li>Re-affirm or change the three verdicts: Fund Quality / SIP Outcome / Investor Action</li>
+        <li>Append a dated journal row to the fund's tab9 journal (append-only, never edit/reorder past rows)</li>
+        <li>Update hub fund cards: NAV, verdict, decision badge</li>
+        <li>Refresh SIP ledger figures: NAV, invested, value, P&L, XIRR from new NAV</li>
+        <li>Append NAV row to hub CMP Updates timeline (if enabled; one row per fund: Date | NAV | Δ vs prev | Δ% | Day% | Note/Source)</li>
+        <li>If portfolio-status changed (Holding ↔ Candidate): update header badge, tab0 card chip, hub `#fundSel` option code (3rd pipe field), decision-line wording</li>
+        <li>QA checklist + publish approval-gated to APP</li>
+      </ul>
+    </td></tr>
+    <tr><td>MF NAV / P&L update only (Task C)</td><td>Task C</td><td>
+      <ul>
+        <li>Pull latest NAV + date per fund from VRO</li>
+        <li>Update config; refresh Position Status card (current value, P&L recompute from new NAV)</li>
+        <li>Append NAV row to hub CMP Updates timeline (if enabled; Date | NAV | Δ vs prev row | Δ% | Day% | Note/Source)</li>
+        <li>Hub fund-card NAV + date updated; report header NAV/date label updated</li>
+        <li>Scores, verdicts, peer rankings: STAY untouched (no re-score, no re-pick)</li>
+        <li>No news/results re-read, no verdict changes</li>
+      </ul>
+    </td></tr>
+    <tr><td>MF new fund report (Task A)</td><td>Task A</td><td>
+      <ul>
+        <li>Create report from template (9-section scorecard, three verdict cards, tabP/tabR, Position Status card, MF_POS_* markers)</li>
+        <li>Pull NAV/returns/portfolio from Value Research Online; every figure carries source and date</li>
+        <li>Score the 9 sections → composite /10 (secondary indicator only); three verdict cards (Fund Quality / SIP Outcome / Investor Action) with provisional bands</li>
+        <li>Write three concrete verdict lines + next-review date (28-Oct-2026)</li>
+        <li>Header badge: HOLDING → `<span class="badge buy">Portfolio status: HOLDING - invested monthly</span>`; CANDIDATE → `<span class="badge risk">Portfolio status: CANDIDATE - no position, under analysis</span>`</li>
+        <li>Tab0 Position Status card: live figures generated from `MutualFunds/MF_Holdings.xlsx` Sheet1 (units, invested, value, P&L at NAV date)</li>
+        <li>Register in `MF_Forge.html`: add `#fundSel` `<option></option>` coded `NAME | CAT | STATUS` (e.g. `UTI Nifty 50 Index Fund - Direct Plan | L | H`)</li>
+        <li>Add same option to `#fundSel` in every other MF report page</li>
+        <li>Enter opening ledger rows in `MF_Holdings.xlsx` Sheet1 (the trade log `Shadow_Buy_sell`)</li>
+        <li>Build the `Calc` sheet: `SUMIFS`/`COUNTIFS` formulas per stock (Units held, Invested, Avg cost, Transactions, Last transaction, % of total) + TOTAL row</li>
+        <li>QA checklist + publish approval-gated to APP</li>
+      </ul>
+    </td></tr>
+    <tr><td>MF new SIP / redemption</td><td>Task B / C</td><td>
+      <ul>
+        <li>User reports a SIP contribution or redemption in `MutualFunds\MF_Holdings.xlsx` Sheet1</li>
+        <li>Refresh the ledger workbook (rebuild formulas / XIRR from updated cash-flow rows)</li>
+        <li>`write_html.py` recomputes Position Status card figures (units, invested, value, P&L)</li>
+        <li>Append NAV row to hub CMP Updates timeline (if enabled)</li>
+        <li>CMP/NAV scores, verdicts, peer logic: STAY untouched</li>
+      </ul>
+    </td></tr>
+    <tr><td>MF portfolio-status change</td><td>Any task</td><td>
+      <ul>
+        <li>Holding ↔ Candidate: update header badge (buy / risk badge)</li>
+        <li>Update tab0 Position Status card ↔ Entry Plan card</li>
+        <li>Update hub fund card chip: `.stb.st-hold` (green) ↔ `.stb.st-cand` (amber)</li>
+        <li>Update `#fundSel` option code: 3rd pipe field `H` <-> `C`</li>
+        <li>Update decision-line wording: monthly SIP action vs entry-plan conditions</li>
+        <li>Record change in journal decision text (new dated row only — never retro-active)</li>
+        <li>Scores, verdicts, NAV/price: STAY untouched</li>
+      </ul>
+    </td></tr>
+    <tr><td>MF config change</td><td>Setup</td><td>
+      <ul>
+        <li>Update fund list, NAV source config, peer indices, benchmark indices</li>
+        <li>Add a new fund to the hub `#fundSel`</li>
+        <li>Add a new fund to `MF_Holdings.xlsx` (opening trade log rows)</li>
+        <li>Rename a tab label (visible text only; `data-t` ids unchanged)</li>
+      </ul>
+    </td></tr>
+  </tbody>
+</table>
+
+<div class="rules">
+  <b>How this table is used</b>: when any agent finishes a job, it reads the matching row(s) above, appends ONE row to the matching tab in `Ledger.html` (format: `dd-Mmm-yyyy | kind | Description`), and emits the correct `write_html.py` / `holdings_calc.py` flags. The description is 1–2 factual sentences: what ran, which stocks/funds it touched, and the outcome. Never edit a row once written.
+</div>
+
+<footer>
+  InvestIQ — Run Trigger Updates Table. Approve the contents, then the agents will be updated.
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InvestIQ — Global Run Ledger</title>
+<style>
+:root{--bg:#0f1420;--panel:#161d2e;--panel2:#1c2438;--ink:#e8ecf5;--muted:#9aa7bd;--line:#2a3450;--acc:#4da3ff;--good:#2ecc8f;--warn:#f5b83d;--bad:#ff6b6b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:14.5px;line-height:1.55}
+.wrap{max-width:1080px;margin:0 auto;padding:34px 22px 60px}
+a{color:var(--acc)}
+.topnav{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:22px;font-size:13px}
+.topnav a{color:var(--acc);text-decoration:none;font-weight:600}
+.topnav a:hover{text-decoration:underline}
+header h1{margin:0;font-size:32px;letter-spacing:.5px}
+header .sub{color:var(--muted);margin-top:6px;font-size:14px}
+.badges{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.badge{padding:4px 11px;border-radius:20px;font-size:12.5px;border:1px solid var(--line);background:var(--panel2);color:var(--muted)}
+.badge.info{background:#123055;border-color:#24528f;color:#a8d1ff}
+.viewbox{margin-top:20px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:16px 18px}
+.viewbox ul{margin:8px 0 0;padding-left:20px}
+.viewbox li{margin:5px 0}
+.tabbar{display:flex;gap:8px;margin-top:26px;flex-wrap:wrap}
+.tabbtn{border:1px solid var(--line);background:var(--panel2);color:var(--muted);font-size:13px;font-weight:700;padding:9px 18px;border-radius:9px;cursor:pointer;letter-spacing:.3px;font-family:inherit}
+.tabbtn:hover{color:#cfe1ff;border-color:#3b5f96}
+.tabbtn.on{background:#123055;border-color:#2c66ad;color:#a9d1ff;box-shadow:0 0 0 1px #2c66ad}
+.panel{display:none;margin-top:18px}
+.panel.on{display:block}
+.panel h2{font-size:19px;margin:0 0 4px}
+.panel .note{color:var(--muted);font-size:13.2px;margin:2px 0 14px}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-size:13.6px}
+th{background:var(--panel2);color:#a8d1ff;font-size:12.4px;letter-spacing:.4px;text-transform:uppercase}
+tr:last-child td{border-bottom:none}
+td.date{white-space:nowrap;font-weight:600;color:#cfe1ff}
+td.kind{white-space:nowrap;color:var(--warn);font-weight:600}
+.empty{color:var(--muted);font-style:italic}
+.rules{margin-top:20px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:13.2px;color:var(--muted)}
+.rules b{color:var(--ink)}
+footer{margin-top:34px;border-top:1px solid var(--line);padding-top:14px;color:var(--muted);font-size:12.4px;text-align:center}
+@media(max-width:700px){th,td{padding:8px 9px;font-size:12.8px}}
+@media print{body{background:#fff;color:#111}.topnav,.tabbar{display:none}.panel{display:block!important}th{background:#eee;color:#111}td{color:#111}.viewbox,.rules,table{background:#fff;color:#111;border-color:#bbb}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="topnav">
+  <a href="InvestIQ.html">← InvestIQ home</a>
+  <a href="equity/Equity_Forge.html">Equity Forge</a>
+  <a href="mutual_fund/MF_Forge.html">MF Forge</a>
+</div>
+
+<header>
+  <h1>Global Run Ledger</h1>
+  <div class="sub">Every research run across InvestIQ — one page, two tracks: Equity Research and Mutual Funds. Master Updates Table now available as reference.</div>
+  <div class="badges">
+    <span class="badge info">Append-only · dated rows</span>
+    <span class="badge">Track 01: Equity Research</span>
+    <span class="badge">Track 02: Mutual Funds</span>
+    <span class="badge">Master Updates Table</span>
+    <span class="badge">Opened 26-Nov-2026</span>
+  </div>
+</header>
+
+<div class="viewbox">
+  <b>What this page is</b>
+  <ul>
+    <li>The single place where <b>runs are tracked</b>: what ran, when, and what it did. Per-page journal and decision-log blocks were removed from every report and hub sheet on <b>26-Nov-2026</b>; history starts here from a clean slate.</li>
+    <li>Each row records <b>Date · Run type · Description</b>. The run type is one of: <b>Task A</b> (new stock / new fund build), <b>Task B</b> (monthly run), <b>Task C</b> (price / CMP / NAV refresh), <b>Setup</b> (structure, tooling or configuration change), <b>Monthly</b> (equity monthly run), <b>NAV Update</b> (MF NAV refresh), <b>SIP/Redemption</b> (MF SIP/redemption), <b>Config Change</b> (structure or config change).</li>
+    <li><b>Append-only:</b> a new run adds a new dated row at the bottom of the right tab. Past rows are never edited, reordered or deleted — several runs in one month each get their own row.</li>
+    <li>Trade data, holdings, transactions, positions, scores and verdicts stay on their own sheets; this page tracks <b>the runs themselves</b>, nothing else.</li>
+    <li>The <b>Master Updates Table</b> (above) is available as a reference tab: agents read this table to emit the correct `kind` codes and `write_html.py` / `holdings_calc.py` flags before appending a row to this ledger.</li>
+  </ul>
+</div>
+
+<div class="tabbar" id="tabbar">
+  <button class="tabbtn on" data-t="tabEq">Equity Research</button>
+  <button class="tabbtn" data-t="tabMf">Mutual Funds</button>
+  <button class="tabbtn" data-t="tabMaster">Master Updates Table</button>
+</div>
+
+<section class="panel on" id="tabEq">
+  <h2>Equity Research — run log</h2>
+  <p class="note">Stock reports, the Equity Forge sub-hubs and the monthly equity cycle.</p>
+  <table>
+    <thead>
+      <tr><th style="width:120px">Date</th><th style="width:170px">Run type</th><th>Description</th></tr>
+    </thead>
+    <tbody id="ledgerEq">
+      <tr>
+        <td class="date">26-Nov-2026</td>
+        <td class="kind">Setup</td>
+        <td>Global Run Ledger opened. Journal / decision-log blocks removed from every equity report (tab9) and from the three category sub-hubs (4 · Journal tab). Run history starts on this page from today.</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="panel" id="tabMf">
+  <h2>Mutual Funds — run log</h2>
+  <p class="note">MF reports, the MF Forge hub and the monthly MF cycle (Task A / B / C).</p>
+  <table>
+    <thead>
+      <tr><th style="width:120px">Date</th><th style="width:170px">Run type</th><th>Description</th></tr>
+    </thead>
+    <tbody id="ledgerMf">
+      <tr>
+        <td class="date">26-Nov-2026</td>
+        <td class="kind">Setup</td>
+        <td>Global Run Ledger opened. Append-only journal timelines removed from every MF report (tab9) and from the MF Forge hub (Journal tab). Run history starts on this page from today.</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="panel" id="tabMaster">
+  <h2>Master Updates Table — Reference</h2>
+  <p class="note">The single source of truth for all run types and their effects on Equity and Mutual Fund reports. Agents read this table before running a job to determine the correct `kind` codes, script flags, and page elements to update. Appendix-only; rows are never edited once written to the Equity or Mutual Funds tabs.</p>
+  <details class="rules" open>
+    <summary><b>How to use this table</b></summary>
+    <ol>
+      <li><b>Read the matching row(s)</b> above to determine:</li>
+      <li>Which `kind` code to use (Setup / Monthly / CMP / News / Trade / Status)</li>
+      <li>Which scripts to run (`holdings_calc.py`, `write_html.py`, etc.) and with which flags</li>
+      <li>Which page elements to update (badges, chips, option codes, generated blocks)</li>
+      <li>What <b>NOT</b> to touch (scores, verdicts, CMP/date labels stay as-is unless the task explicitly calls for it)</li>
+      <li><b>Append ONE row</b> to the matching tab in `Ledger.html` (format: `dd-Mmm-yyyy | kind | Description`) — Equity tab or Mutual Funds tab</li>
+      <li><b>Emit the correct `write_html.py` / `holdings_calc.py` flags</b> so the generated blocks on every affected page are recomputed faithfully</li>
+    </ol>
+    <p>The <b>description</b> is 1–2 factual sentences: what ran, which stocks/funds it touched, and the outcome. Never edit a row once written.</p>
+  </details>
+  <h3>1. Equity Research — Master Updates (5 run types × 3 categories)</h3>
+  <table>
+    <thead>
+      <tr><th>Run Type</th><th>Holding</th><th>Candidate</th><th>ETF</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Monthly run</td><td>Refresh CMP, re-read news, re-score verdict, append journal row, update hub cards, refresh holdings (holdings_calc.py --write-calc), append CMP row to timeline, HOLDING stays HOLDING</td><td>Refresh CMP, re-read news, re-score verdict, append journal row, update hub cards, refresh holdings, Candidate stays Candidate, Entry Plan card, no Position status card</td><td>Refresh CMP, re-read news, re-score verdict, append journal row, update hub cards, refresh holdings (ETF trades), append CMP row to timeline, ETF stays ETF, info badge "Portfolio status: ETF - basket fund"</td></tr>
+      <tr><td>CMP Update only</td><td>Pull latest close/date, update PRICE_DATE+CMPS, recompute value/P&L, append CMP row to timeline, scores/verdicts badges STAY untouched</td><td>Pull latest close/date, update PRICE_DATE+CMPS, recompute value/P&L, append CMP row to timeline, scores/verdicts badges STAY untouched, Entry Plan stays as-is</td><td>Pull latest close/date, update PRICE_DATE+CMPS, recompute value/P&L, append CMP row to timeline, scores/verdicts badges STAY untouched, Entry Plan note: ETFs trade like stocks, no SIP</td></tr>
+      <tr><td>New report</td><td>Create 12-tab template, pull Screener data, fill 10 sections+glossary, score 7→verdict, write decision line, HOLDING badge "Portfolio status: HOLDING - invested monthly", Position status card from Holding_stocks.xlsx, register in Equity_Forge (option coded NAME|CAP|H)</td><td>Create 12-tab template, pull Screener data, fill 10 sections+glossary, score 7→verdict, write decision line, CANDIDATE badge "Portfolio status: CANDIDATE - no position, under analysis", Entry Plan card with "NO POSITION today", register in Equity_Forge (option coded NAME|CAP|C)</td><td>Create 12-tab template, pull Screener data, fill 10 sections+glossary, score 7→verdict, write decision line, ETF badge "Portfolio status: ETF - basket fund", Entry Plan note: ETFs trade like stocks, no SIP, register in Equity_Forge (option coded NAME|ETF|E)</td></tr>
+      <tr><td>New trade entry</td><td>Enter trade in Equity\\Holding_stocks.xlsx Sheet1, holdings_calc.py --write-calc recomputes, CMP/date labels stay as-is, P&L recompute from new CMPS, status change HOLDING↔Candidate: stop and confirm before touching badges</td><td>Enter trade in Equity\\Holding_stocks.xlsx Sheet1, holdings_calc.py --write-calc recomputes, status change Candidate→Holding: update header badge to buy, tab0 card to Position status, option code 3rd pipe field H, decision-line wording to monthly action</td><td>Enter trade in Equity\\Holding_stocks.xlsx Sheet1 (ETF ticker), holdings_calc.py --write-calc recomputes, status change Candidate→ETF: update header badge to info, tab0 card to ETF entries, option code 3rd pipe field E, decision-line wording "ETF initiated, monitor first-tranche"</td></tr>
+      <tr><td>Config change</td><td>Update PRICE_DATE, CMPS, STOCK_MAP, HUB_ORDER in holdings_calc.py, add new stock to hub #stockSel, rename tab label (visible text only), HOLDING stays HOLDING, badges/chips/option codes unchanged</td><td>Update PRICE_DATE, CMPS, STOCK_MAP, HUB_ORDER in holdings_calc.py, add new stock to hub #stockSel, Candidate stays Candidate, Entry Plan card stays as-is</td><td>Update PRICE_DATE, CMPS, STOCK_MAP, HUB_ORDER in holdings_calc.py, add new ETF to hub #stockSel (option coded NAME|ETF|E), ETF status config updated, info badge may be added if user starts tracking it</td></tr>
+    </tbody>
+  </table>
+
+  <h3>2. Mutual Fund Research — Master Updates (4 run types, single action column)</h3>
+  <p>The following run types apply to all 6 fund categories (FocusFixed, FocusFunds, Equalizer, CycloneEdge, ExtraEdge, HomeHealth). The actions described are the same for each category.</p>
+  <table>
+    <thead>
+      <tr><th>Run Type</th><th>Updates That Happen (Same for All 6 Fund Categories)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Monthly run</td><td>Refresh NAV per fund from Value Research Online (NAV as on date), re-read news/results, RE-PICK peers, re-score 9 sections, re-affirm three verdicts (Fund Quality / SIP Outcome / Investor Action), append dated journal row to fund's tab9 journal, update hub fund cards (NAV, verdict, decision badge), refresh SIP ledger figures (NAV, invested, value, P&L, XIRR from new NAV), append NAV row to hub NAV Updates timeline (if enabled), Portfolio status updated per run outcome; hub fund-card chip reflects current status; #fundSel option code updated accordingly</td></tr>
+      <tr><td>NAV Update only</td><td>Pull latest NAV + date per fund from VRO, update config, refresh Position Status card (current value, P&L recompute from new NAV), append NAV row to hub NAV Updates timeline (if enabled), hub fund-card NAV + date updated, report header NAV/date label updated, Scores/verdicts/peer rankings STAY untouched, no news/results re-read, no verdict changes, hub fund-card chip .stb.st-hold (green) stays unchanged</td></tr>
+      <tr><td>New report</td><td>Create report from template (9-section scorecard, three verdict cards, tabP/tabR, Position Status card, MF_POS_* markers), pull NAV/returns/portfolio from VRO (every figure carries source and date), score 9 sections → composite/10 (secondary indicator only), three verdict cards (Fund Quality / SIP Outcome / Investor Action) with provisional bands, write three concrete verdict lines + next-review date (28-Oct-2026), Header badge: HOLDING → "Portfolio status: HOLDING - invested monthly"; CANDIDATE → "Portfolio status: CANDIDATE - no position, under analysis", Tab0 Position Status card: live figures from MutualFunds/MF_Holdings.xlsx Sheet1 (units, invested, value, P&L at NAV date), register in MF_Forge.html: add #fundSel option coded NAME|CAT|H (e.g. UTI Nifty 50 Index Fund - Direct Plan | L | H); hub fund-card gets .stb.st-hold chip, add same option to every other MF report page, enter opening ledger rows in MF_Holdings.xlsx Sheet1 (trade log Shadow_Buy_sell), build the Calc sheet: SUMIFS/COUNTIFS formulas per stock (Units held, Invested, Avg cost, Transactions, Last transaction, % of total) + TOTAL row, QA checklist + publish approval-gated to APP</td></tr>
+      <tr><td>New SIP / redemption</td><td>User reports a SIP contribution or redemption in MutualFunds\\MF_Holdings.xlsx Sheet1, refresh the ledger workbook (rebuild formulas / XIRR from updated cash-flow rows), write_html.py recomputes Position Status card figures (units, invested, value, P&L), append NAV row to hub NAV Updates timeline (if enabled), NAV scores, verdicts, peer logic STAY untouched, if SIP contribution implies status change Candidate → Holding: update header badge to buy, tab0 card to Position Status, #fundSel option code 3rd pipe field H, decision-line wording to monthly SIP action, hub fund-card chip .stb.st-cand (amber) may change to .stb.st-hold (green)</td></tr>
+      <tr><td>Config change</td><td>Update fund list, NAV source config, peer indices, benchmark indices, add a new fund to the hub #fundSel, add a new fund to MF_Holdings.xlsx (opening trade log rows), rename a tab label (visible text only; data-t ids unchanged), Portfolio status: HOLDING stays HOLDING; hub fund-card chip .stb.st-hold (green) unchanged; badges/chips/option codes unchanged</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<div class="rules">
+  <b>How a run is logged:</b> the agent that runs the job appends one row to the matching tab — <b>Date</b> (dd-Mmm-yyyy) · <b>Run type</b> (Task A / Task B / Task C / Setup / Monthly / NAV Update / SIP / Redemption / Config Change) · <b>Description</b> (one or two sentences: what ran, which stocks or funds it touched, and the outcome). Keep it factual; figures, verdicts and trades stay on their own sheets. Never edit a row once written.
+</div>
+
+<footer>
+  InvestIQ — Global Run Ledger. Append-only run history for equity and mutual-fund research. Master Updates Table available as reference tab. Not investment advice.
+</footer>
+
+</div>
+<script>
+(function(){
+  var bar=document.getElementById('tabbar');
+  if(!bar)return;
+  bar.addEventListener('click',function(e){
+    var b=e.target.closest('.tabbtn');
+    if(!b)return;
+    var id=b.dataset.t;
+    document.querySelectorAll('#tabbar .tabbtn').forEach(function(x){x.classList.toggle('on',x===b)});
+    document.querySelectorAll('.panel').forEach(function(p){p.classList.toggle('on',p.id===id)});
+    try{history.replaceState(null,'','#'+id)}catch(err){}
+  });
+  var h=(location.hash||'').replace('#','');
+  if(h){
+    var btns=document.querySelectorAll('#tabbar .tabbtn');
+    for(var i=0; i<btns.length; i++){
+      if(btns[i].dataset.t === h){
+        btns[i].click();
+        break;
+      }
+    }
+  }
+})();
+</script>
+</body>
+</html>

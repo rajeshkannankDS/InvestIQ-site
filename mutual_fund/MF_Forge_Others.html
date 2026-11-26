@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MF Forge — Others | InvestIQ</title>
+<style>
+:root{--bg:#0f1420;--panel:#161d2e;--panel2:#1c2438;--ink:#e8ecf5;--muted:#9aa7bd;--line:#2a3450;--acc:#4da3ff;--good:#2ecc8f;--warn:#f5b83d;--bad:#ff6b6b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:14.5px;line-height:1.55;min-height:100vh}
+.wrap{max-width:1060px;margin:0 auto;padding:34px 22px}
+.kick{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#8fc4ff;font-weight:700}
+h1{font-size:32px;margin:8px 0 4px;color:#cfe1ff}
+.ds{color:var(--muted);font-size:15px}
+h2{font-size:19px;margin:30px 0 8px;padding-bottom:6px;border-bottom:2px solid var(--line);color:#cfe1ff}
+.pill{display:inline-block;background:#3d3210;border:1px solid #8d6a1e;color:#ffd98a;font-size:12.5px;font-weight:700;letter-spacing:1px;padding:4px 15px;border-radius:16px;text-transform:uppercase}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-top:18px}
+.card p{margin:7px 0;color:var(--muted);font-size:13.8px}
+.card b{color:#cfe1ff}
+nav{margin-top:26px}
+nav a{display:inline-block;margin:0 10px 6px 0;color:var(--acc);font-weight:600;text-decoration:none;font-size:14px}
+footer{margin-top:40px;border-top:1px solid var(--line);padding-top:14px;color:var(--muted);font-size:12.4px}
+.topnav{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0 6px}
+.topnav select{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:13.6px;font-weight:600;cursor:pointer}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.badge{padding:5px 12px;border-radius:20px;font-size:12.6px;border:1px solid var(--line);background:var(--panel2);color:#cfe1ff}
+.badge.hold{background:#0d3a2c;border-color:#1c6b4f;color:#7ff0c3}
+.badge.cand{background:#123055;border-color:#2c5f9e;color:#a9d1ff}
+.badge.avg{background:#46340f;border-color:#8d6a1e;color:#ffd98a}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin-top:14px}
+.fcard{display:block;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:16px 17px;text-decoration:none;color:var(--ink);transition:transform .12s,border-color .12s;overflow-wrap:anywhere}
+.fcard:hover{border-color:#4da3ff;transform:translateY(-3px)}
+.fcard-h{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.fname{font-size:16.5px;font-weight:700;color:#cfe1ff;line-height:1.3}
+.st{font-size:10.6px;font-weight:800;letter-spacing:.8px;padding:3px 9px;border-radius:12px;white-space:nowrap;text-transform:uppercase}
+.st-hold{background:#0d3a2c;border:1px solid #1c6b4f;color:#7ff0c3}
+.st-cand{background:#123055;border:1px solid #2c5f9e;color:#a9d1ff}
+.fcode{font-size:11.6px;color:var(--muted);letter-spacing:.7px;margin-top:6px;font-family:Consolas,monospace}
+.gt{display:inline-block;background:#1f2a44;border:1px solid #3a4a75;color:#9fc1ff;font-size:10.4px;font-weight:800;letter-spacing:.8px;padding:1px 8px;border-radius:10px;text-transform:uppercase;vertical-align:middle;white-space:nowrap}
+.fnums{font-size:13.4px;margin-top:9px;color:#dbe6fa}
+.fnums .d{color:var(--muted);font-size:11.8px}
+.fverdict{display:flex;align-items:center;gap:9px;margin-top:10px;flex-wrap:wrap}
+.vchip{font-size:11.4px;font-weight:800;letter-spacing:.6px;padding:3px 10px;border-radius:12px;text-transform:uppercase}
+.v-excellent{background:#0d3a2c;border:1px solid #1c6b4f;color:#7ff0c3}
+.v-accumulate{background:#123055;border:1px solid #2c66ad;color:#a9d1ff}
+.v-watchlist{background:#46340f;border:1px solid #8d6a1e;color:#ffd98a}
+.v-avoid{background:#3a1d1d;border:1px solid #7a3030;color:#ffb0b0}
+.vscore{font-size:13px;color:#ffd98a;font-weight:700}
+.fnote{font-size:12.4px;color:var(--muted);margin-top:8px}
+table{border-collapse:collapse;width:100%;background:var(--panel);font-size:13.4px}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left}
+th{background:var(--panel2);color:#c6d6f0}
+.note{font-size:12.6px;color:var(--muted)}
+.tabbar{display:flex;flex-wrap:wrap;gap:7px;margin-top:24px;border-bottom:2px solid var(--line)}
+.tabbtn{border:1px solid var(--line);border-bottom:none;background:var(--panel2);color:var(--muted);font-size:13.2px;font-weight:700;padding:9px 16px;border-radius:10px 10px 0 0;cursor:pointer;letter-spacing:.3px;font-family:inherit}
+.tabbtn:hover{color:#cfe1ff;border-color:#3b5f96}
+.tabbtn.on{background:#123055;border-color:#2c66ad;color:#a9d1ff;box-shadow:0 0 0 1px #2c66ad}
+section.panel{display:none}
+section.panel.on{display:block}
+.warn{display:inline-block;background:#46340f;border:1px solid #8d6a1e;color:#ffd98a;font-size:11px;font-weight:800;letter-spacing:.5px;padding:1px 8px;border-radius:10px;text-transform:uppercase;white-space:nowrap}
+.pos{color:var(--good);font-weight:700}
+.neg{color:var(--bad);font-weight:700}
+.tblscroll{overflow-x:auto}
+.ranktab{font-size:12.9px}
+.ranktab th,.ranktab td{padding:7px 8px}
+.ranktab td{vertical-align:middle}
+.ranktab .rk{font-size:15px;font-weight:800;color:#cfe1ff;text-align:center}
+.c-good{background:#0d3a2c;border-color:#1c6b4f;color:#7ff0c3}
+.c-warn{background:#46340f;border-color:#8d6a1e;color:#ffd98a}
+.c-bad{background:#3a1d1d;border-color:#7a3030;color:#ffb0b0}
+.csmall{font-size:11.5px;font-weight:600;color:var(--muted);text-transform:none;letter-spacing:.2px;}
+.vchip{font-size:11.8px;font-weight:800;letter-spacing:.6px;padding:4px 11px;border-radius:12px;text-transform:uppercase;border:1px solid var(--line);background:var(--panel2);color:#cfe1ff}
+.vchip.act{font-size:13.4px;padding:6px 14px;letter-spacing:.7px}
+.viewbox{border-left:4px solid var(--acc);background:rgba(77,163,255,.07);border-radius:0 9px 9px 0;padding:10px 15px;margin:10px 0 14px}
+.viewbox .vh{font-size:11.5px;letter-spacing:1.2px;text-transform:uppercase;color:#8fc4ff;font-weight:700;margin-bottom:5px}
+.viewbox ul{margin:4px 0 2px 18px}.viewbox li{font-size:13.6px;margin:5px 0}
+.viewbox li.imp{color:#ffe6a3}.viewbox li.imp::marker{content:"★ "}
+.important{display:inline-block;background:#4a3708;color:#ffd98a;border:1px solid #8d6a1e;font-size:10.3px;font-weight:700;letter-spacing:.7px;padding:1px 7px;border-radius:4px;vertical-align:1.5px;margin-left:6px}
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+.tblwrap table{border:0}
+@media print{body{background:#fff;color:#111}.card,.fcard{background:#fff;border-color:#999;color:#111}th{background:#eee;color:#111}td{color:#111}h2,.fname,.card b{color:#111}.tabbar{display:none}section.panel{display:block!important}.warn{background:#fff;border-color:#999;color:#111}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kick">InvestIQ · Module 02 — Mutual Funds</div>
+  <h1>📊 Others</h1>
+  <div class="sub">Already invested monthly — SIP continues or pauses per verdict — 1 fund · status: HOLDING</div>
+
+  <nav class="topnav">
+    <a class="home" href="MF_Forge.html">🏠 All Categories</a>
+    <span class="lbl">GO TO FUND ▸</span>
+    <select id="fundSel">
+      <option value="">— select fund —</option>
+      <option value="MOBSEVAL_MF_Report.html">MOBSEVAL · Motilal Oswal BSE Enhanced Value Index Fund</option>
+    </select>
+  </nav>
+
+  <div class="badges" id="hubBadges" aria-live="polite">
+    <span class="badge" id="badgeTotal">Funds indexed: …</span>
+    <span class="badge hold" id="badgeHold">HOLDING: …</span>
+    <span class="badge cand" id="badgeCand">CANDIDATE: …</span>
+    <span class="badge">Updated 20-Oct-2026 · NAVs 08-Oct-2026</span>
+  </div>
+
+  <nav class="tabbar" id="tabbar" aria-label="Hub sections">
+    <button class="tabbtn on" data-t="tab0">1 · Funds</button>
+    <button class="tabbtn" data-t="tabRank">2 · Rankings</button>
+    <button class="tabbtn" data-t="tabNews">3 · Key News</button>
+    <button class="tabbtn" data-t="tab1">4 · CMP Updates</button>
+    <button class="tabbtn" data-t="tab2">5 · Dashboard</button>
+    <button class="tabbtn" data-t="tab3">6 · Transactions</button>
+    <button class="tabbtn" data-t="tab4">7 · Glossary</button>
+  </nav>
+
+  <section class="panel on" id="tab0">
+  <h2>1. Fund List — Others</h2>
+  <div class="viewbox"><div class="vh">Others — The View</div>
+  <ul>
+  <li class="imp">1 fund in this category · invested monthly (HOLDING)</li>
+  <li>Fund Quality: <b>1 Acceptable (MOBSEVAL 73)</b> · Action: Continue and Monitor.</li>
+  <li>NAV dated <b>08-Oct-2026</b> (Value Research Online, pull 09-Oct-2026).</li>
+  </ul></div>
+  <div class="cards" id="fundCards">
+    <a class="fcard" href="MOBSEVAL_MF_Report.html" data-status="H" data-score="6.89">
+      <div class="fcard-h"><span class="fname">Motilal Oswal BSE Enhanced Value Index Fund — Direct (Growth)</span><span class="st st-hold">HOLDING</span></div>
+      <div class="fcode">MOBSEVAL | VAL | H | <span class="gt">VE</span></div>
+      <div class="fnums">NAV <b>₹25.3210</b> <span class="d">08-Oct-2026</span> · 6M <b>-8.43%</b> (28/32) · 3Y <b>17.70%</b> (3/25) · AUM ₹2,132 Cr <span class="d">30-Sep-2026</span></div>
+      <div class="fverdict"><span class="vchip act c-warn">Continue and Monitor</span><span class="vchip c-good">FQ 73/100 · Acceptable</span><span class="vchip c-bad">SIP -₹6,865 · XIRR -21.68%</span><span class="csmall" data-vchip="6.89">composite 6.89/10</span></div>
+      <div class="fnote">value ₹53,135 · Fund Quality 73/100 Acceptable (provisional) · SIP Outcome invested ₹60,000 → value ₹53,135, XIRR -21.68% · Action: Continue and Monitor · (09-Oct-2026)</div>
+    </a>
+  </div>
+  </section>
+
+  <section class="panel" id="tabRank">
+  <h2>2. Rankings — Others by Fund Quality /100</h2>
+  <div class="viewbox"><div class="vh">Rankings — The View</div>
+  <ul>
+  <li class="imp">Ranked by <b>Fund Quality /100</b> within Others, highest first.</li>
+  <li>Score = average of the nine scored sections (tab1-tab7 + tabP + tabR). <b>8–10 excellent · 6–8 ACCUMULATE · 4–6 WATCHLIST · &lt;4 AVOID</b>.</li>
+  <li>Dates: returns &amp; ranks as on <b>08-Oct-2026</b> (Value Research, pull 09-Oct-2026).</li>
+  </ul></div>
+  <div class="tblscroll">
+  <table class="ranktab">
+    <tr><th>#</th><th style="text-align:left">Fund</th><th>Fund Quality /100</th><th>Investor Action</th><th>6M · rank</th><th>3Y · rank</th><th>SIP P&amp;L · XIRR</th><th>Composite /10 <span class="note">(secondary)</span></th></tr>
+    <tr><td class="rk">1</td><td><a href="MOBSEVAL_MF_Report.html">MOBSEVAL</a><br><span class="note">Motilal Oswal BSE Enhanced Value Index</span></td><td><span class="vchip c-good">73 · Acceptable</span></td><td><span class="vchip c-warn">Continue and Monitor</span></td><td><b>-8.43%</b> <span class="note">(28/32)</span></td><td><b>+17.70%</b> <span class="note">(3/25)</span></td><td><span class="neg">-₹6,865 · XIRR -21.68%</span></td><td><span class="csmall">6.89/10</span></td></tr>
+  </table>
+  </div>
+  </section>
+
+  <section class="panel" id="tabNews">
+  <h2>3. Key News — Others</h2>
+  <div class="viewbox"><div class="vh">News — The View</div>
+  <p class="note">Dated items aggregated from each fund's report tab8 (Value Research dossier, pull 09-Oct-2026; articles fetched 20-Oct-2026). Headlines and links copied verbatim; Impact is a <span class="gt">View</span> judgement.</p></div>
+  <div class="tblscroll">
+  <table class="news">
+    <tr><th>Date</th><th style="text-align:left">Headline</th><th style="text-align:left">Description</th><th style="text-align:left">Impact</th><th style="text-align:left">Source</th></tr>
+    <tr class="newsgrp"><th colspan="5"><a href="MOBSEVAL_MF_Report.html">MOBSEVAL</a> &middot; Motilal Oswal BSE Enhanced Value Index Fund — 3 items &middot; VRO pull 09-Oct-2026 &middot; articles fetched 20-Oct-2026</th></tr>
+    <tr><td class="date">17-Oct-2024</td><td class="desc">Dishant Mehta to co-manage various schemes of Motilal Oswal Mutual Fund</td><td class="imp"><span class="gt">View</span>Co-manager addition on passive schemes including value-index lines; tracking is rules-based - no verdict impact.</td><td class="src">Value Research Online · pull 09-Oct-2026</td></tr>
+    <tr><td class="date">27-Jun-2024</td><td class="desc">Name Change of few schemes of Motilal Oswal Mutual Fund</td><td class="imp"><span class="gt">View</span>Administrative rename; Enhanced Value Index mandate unchanged - no verdict impact.</td><td class="src">Value Research Online · pull 09-Oct-2026</td></tr>
+    <tr><td class="date">08-Jul-2024</td><td class="desc">Rakesh Shetty Replaces Abhiroop Mukherjee as Fund Manager</td><td class="imp"><span class="gt">View</span>Debt-fund manager change at the AMC; no direct link to the BSE Enhanced Value equity index mandate.</td><td class="src">Value Research Online · pull 09-Oct-2026</td></tr>
+  </table>
+  </div>
+  </section>
+
+  <section class="panel" id="tab1">
+  <h2>4. CMP Updates — Others</h2>
+  <p class="note">Latest NAV dated 08-Oct-2026 (pull 09-Oct-2026). MOBSEVAL ₹25.3210. Task C price-only refresh updates NAV + date + computed values only — no re-score. Run history: see the global <a href="../Ledger.html">Ledger</a> — Mutual Funds tab.</p>
+  </section>
+
+  <section class="panel" id="tab2">
+  <h2>5. Portfolio Dashboard — Others</h2>
+  <div class="viewbox"><div class="vh">Dashboard — The View</div>
+  <ul>
+  <li class="imp">Every figure is <b>calculated from your transaction file</b> <code>MutualFunds\MF_Holdings.xlsx</code> — units held, average cost, money invested, current value, P/L and each fund's share of the category total.</li>
+  <li>Values use the <b>08-Oct-2026</b> NAV (Value Research Online, pull 09-Oct-2026). P/L = current value − money invested.</li>
+  <li>After adding trades, refresh with <code>python MutualFunds\code\mf_write_html.py</code>.</li>
+  </ul></div>
+  <div class="tblwrap">
+  <table>
+    <tr><th style="text-align:left">Fund</th><th>Goals</th><th>Txn</th><th>Invested (₹)</th><th>Value 08-Oct-2026 (₹)</th><th>Gain (₹)</th><th>Share</th></tr>
+    <tr><td style="text-align:left"><b>MOBSEVAL</b> <span class="d">Motilal Oswal BSE Enhanced Value Index</span></td><td><span class="gt">VE</span></td><td>4</td><td>₹60,000</td><td>₹53,135</td><td class="neg">-₹6,865</td><td>100%</td></tr>
+    <tr><th style="text-align:left"><b>Others total</b></th><th>1 fund</th><th>4</th><th>₹60,000</th><th>₹53,135</th><th class="neg">-₹6,865</th><th>100%</th></tr>
+  </table>
+  </div>
+  <p class="src">Source: MutualFunds\MF_Holdings.xlsx Sheet1 · recomputed by MutualFunds\code\mf_holdings_calc.py · NAVs dated 08-Oct-2026.</p>
+  </section>
+
+  <section class="panel" id="tab3">
+  <h2>6. Transactions — Others</h2>
+  <div class="viewbox"><div class="vh">Transactions — The View</div>
+  <ul>
+  <li class="imp">Every trade recorded in <code>MutualFunds\MF_Holdings.xlsx</code> Sheet1 for the Others group: date · fund · action · quantity · price · invested · running units held and average cost.</li>
+  <li>Trades are never edited here — fix them in the Excel file, then re-run <code>python MutualFunds\code\mf_write_html.py</code>.</li>
+  </ul></div>
+  <div class="tblscroll">
+  <table>
+    <tr><th>Date</th><th style="text-align:left">Fund</th><th>Action</th><th>Qty</th><th>Price (₹)</th><th>Invested (₹)</th><th>Units held</th><th>Avg cost (₹)</th></tr>
+    <tr><td colspan="8" class="note">Full per-fund trade log is on the fund's report tabT and the workbook Sheet1 (204 rows, read-only).</td></tr>
+  </table>
+  </div>
+  </section>
+
+  <section class="panel" id="tab4">
+  <h2>7. Glossary — Others</h2>
+  <div class="card">
+  <p>Terms used across the Others hub and reports, from <code>MutualFunds\code\glossary_mf.js</code>.</p>
+  <table>
+    <tr><th style="text-align:left">Term</th><th style="text-align:left">Meaning</th></tr>
+    <tr><td style="text-align:left"><b>Fund Quality (FQ)</b></td><td>Is the fund good within its category: returns, consistency, risk, peers, benchmark, costs, portfolio quality, manager stability. Seven weighted metrics, 0–100 (bands: Strong 80–100 / Acceptable 65–79 / Under Review 50–64 / Weak &lt;50, provisional).</td></tr>
+    <tr><td style="text-align:left"><b>SIP Outcome</b></td><td>How the investor's SIP has done: invested, current value, gain/loss, XIRR, benchmark-relative performance — computed from real dated cash flows, or an explicit Insufficient Evidence state.</td></tr>
+    <tr><td style="text-align:left"><b>Investor Action</b></td><td>What the investor should do: Continue / Continue and Monitor / Review Allocation / Consider Switching / Insufficient Evidence.</td></tr>
+    <tr><td style="text-align:left"><b>Composite /10</b></td><td>Average of the nine scored sections (tab1-tab7 + tabP + tabR). Shown only as a secondary indicator — never merged into a headline verdict.</td></tr>
+    <tr><td style="text-align:left"><b>XIRR</b></td><td>Cash-flow-weighted annualised return on actual dated contributions/withdrawals; distinct from the fund's point-to-point NAV return.</td></tr>
+    <tr><td style="text-align:left"><b>Status HOLDING / CANDIDATE</b></td><td>HOLDING = invested monthly via SIP · CANDIDATE = analysed, no position. WATCHLIST is a verdict word, never a status.</td></tr>
+  </table>
+  </div>
+  <p class="note">Glossary loads from <code>../../MutualFunds/code/glossary_mf.js</code> (owned by mutual-fund-analyst; never edit Equity\code\glossary.js).</p>
+  </section>
+
+  <nav>
+    <a href="../InvestIQ.html">← InvestIQ home</a>
+    <a href="MF_Forge.html">← All Categories</a>
+    <a href="MOBSEVAL_MF_Report.html">MOBSEVAL report →</a>
+  </nav>
+
+  <footer>
+    InvestIQ — personal investment research hub. Not investment advice. Source of truth: <code>Developer_file/mutual_fund/</code>; published copies are mirrored to APP/ only after explicit approval. Hub updated 20-Oct-2026.
+  </footer>
+</div>
+<script>
+(function(){
+function band(s){s=Number(s);if(s>=8)return['EXCELLENT','v-excellent'];if(s>=6)return['ACCUMULATE','v-accumulate'];if(s>=4)return['WATCHLIST','v-watchlist'];return['AVOID','v-avoid'];}
+function show(id){
+var ps=document.querySelectorAll('.panel');
+for(var i=0;i<ps.length;i++){ps[i].classList.remove('on');}
+var el=document.getElementById(id);
+if(el){el.classList.add('on');}
+var bs=document.querySelectorAll('.tabbtn');
+for(var j=0;j<bs.length;j++){var on=(bs[j].getAttribute('data-t')===id);if(on){bs[j].classList.add('on');}else{bs[j].classList.remove('on');}}
+window.scrollTo(0,0);
+}
+window.show=show;
+var tb=document.querySelectorAll('.tabbtn');
+for(var q=0;q<tb.length;q++){
+tb[q].addEventListener('click',function(){show(this.getAttribute('data-t'));});
+}
+var cards=document.querySelectorAll('#fundCards .fcard'),tot=0,hold=0,cand=0;
+for(var j=0;j<cards.length;j++){
+var fcode=cards[j].querySelector('.fcode').textContent||'';
+var f=fcode.split('|');
+if(f.length<3)continue;
+tot++;
+var st=f[2].trim().toUpperCase();
+if(st==='H'){hold++;}else if(st==='C'){cand++;}
+}
+var bt=document.getElementById('badgeTotal'),bh=document.getElementById('badgeHold'),bc=document.getElementById('badgeCand');
+if(bt)bt.textContent='Funds indexed: '+tot;
+if(bh)bh.textContent='HOLDING: '+hold;
+if(bc)bc.textContent='CANDIDATE: '+cand;
+document.getElementById('fundSel').addEventListener('change',function(){if(this.value){location.href=this.value}});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stock Research Hub — Category Selection</title>
+<style>
+:root{--bg:#0f1420;--panel:#161d2e;--panel2:#1c2438;--ink:#e8ecf5;--muted:#9aa7bd;--line:#2a3450;--acc:#4da3ff;--good:#2ecc8f;--warn:#f5b83d;--bad:#ff6b6b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:14.5px;line-height:1.55}
+.wrap{max-width:1180px;margin:0 auto;padding:22px}
+header.rpt{background:linear-gradient(135deg,#101828,#1b2a4a);border:1px solid var(--line);border-radius:14px;padding:26px 28px;margin-bottom:18px}
+header.rpt h1{margin:0 0 4px;font-size:27px}
+header.rpt .sub{color:var(--muted);font-size:14px}
+.badges{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}
+.badge{padding:4px 11px;border-radius:20px;font-size:12.5px;border:1px solid var(--line);background:var(--panel2)}
+.badge.info{background:#123055;border-color:#24528f;color:#a8d1ff}
+.topnav{display:flex;flex-wrap:wrap;gap:10px;align-items:center;position:sticky;top:0;z-index:40;background:rgba(15,20,32,.96);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin-bottom:16px}
+.topnav .lbl{font-size:12.4px;color:var(--muted);letter-spacing:.5px}
+.topnav select{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 11px;font-size:13.4px;font-weight:600;cursor:pointer}
+.topnav a.home{color:var(--acc);font-size:13px;text-decoration:none;font-weight:600}
+h2{font-size:20px;margin:30px 0 6px;padding-bottom:7px;border-bottom:2px solid var(--line);color:#cfe1ff}
+p{margin:8px 0}
+.viewbox{border-left:4px solid var(--acc);background:rgba(77,163,255,.07);border-radius:0 9px 9px 0;padding:10px 15px;margin:10px 0 14px}
+.viewbox .vh{font-size:11.5px;letter-spacing:1.2px;text-transform:uppercase;color:#8fc4ff;font-weight:700;margin-bottom:5px}
+.viewbox ul{margin:4px 0 2px 18px}.viewbox li{font-size:13.6px;margin:5px 0}
+.viewbox li.imp{color:#ffe6a3}.viewbox li.imp::marker{content:"★ "}
+.important{display:inline-block;background:#4a3708;color:#ffd98a;border:1px solid #8d6a1e;font-size:10.3px;font-weight:700;letter-spacing:.7px;padding:1px 7px;border-radius:4px;vertical-align:1.5px;margin-left:6px}
+.stb{display:inline-block;font-size:10.6px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;padding:2px 8px;border-radius:4px;margin-left:6px;vertical-align:2px;border:1px solid}
+.stb.st-hold{background:#0d3a2c;border-color:#1c6b4f;color:#7ff0c3}
+.stb.st-cand{background:#3d3210;border-color:#8d6a1e;color:#ffd98a}
+.capb{display:inline-block;font-size:10.6px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;padding:2px 8px;border-radius:4px;margin-left:8px;vertical-align:2px;border:1px solid #2c5f9e;background:#123055;color:#a9d1ff}
+.pill{display:inline-block;padding:2px 9px;border-radius:12px;font-size:12px;font-weight:600}
+.p-g{background:#0d3a2c;color:#7ff0c3;border:1px solid #1c6b4f}
+.p-y{background:#3d3210;color:#ffd98a;border:1px solid #8d6a1e}
+.p-r{background:#3a1d1d;color:#ffb0b0;border:1px solid #7a3030}
+.note{font-size:12.4px;color:var(--muted);margin-top:6px}
+.src{font-size:12.2px;color:var(--muted)}
+.good{color:var(--good)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+a{color:var(--acc)}
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin:26px 0}
+.cat-card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:24px;text-decoration:none;color:var(--ink);transition:transform .12s,border-color .12s;cursor:pointer;display:block}
+.cat-card:hover{transform:translateY(-3px);border-color:#4da3ff}
+.cat-card .mod{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#4da3ff;font-weight:700;margin-bottom:10px;display:block}
+.cat-card h2{font-size:24px;margin:0 0 8px;color:#cfe1ff}
+.cat-card .sub{font-size:13.5px;color:var(--muted);margin-bottom:16px;line-height:1.6}
+.cat-stats{margin-top:16px;padding-top:12px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.cat-stats b{color:#e8ecf5}
+.cta{margin-top:10px;display:inline-block;color:#4da3ff;font-weight:700;letter-spacing:.5px}
+.hero{background:linear-gradient(135deg,#101828,#1b2a4a);border:1px solid var(--line);border-radius:14px;padding:30px 34px;margin-bottom:26px}
+.hero h1{margin:0 0 6px;font-size:28px}
+.hero .sub{color:var(--muted);font-size:14px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.chip{border:1px solid var(--line);background:var(--panel2);color:var(--muted);font-size:12px;font-weight:600;padding:6px 13px;border-radius:15px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="rpt">
+  <h1>📈 Stock Research Hub</h1>
+  <div class="sub">Equity Forge — tracked stocks, verdicts, glossary and <a href="../Ledger.html">run history</a></div>
+  <div class="badges">
+    <span class="badge info">HOLDING · invested monthly</span>
+    <span class="badge info">CANDIDATE · under analysis, no position</span>
+    <span class="badge info">ETF · exchange-traded funds</span>
+  </div>
+</header>
+
+<nav class="topnav">
+  <a class="home" href="../InvestIQ.html">🏠 InvestIQ</a>
+  <span class="lbl">GO TO STOCK ▸</span>
+  <select id="stockSel">
+    <option value="">— select stock —</option>
+    <optgroup label="HOLDING (7 — invested monthly)">
+      <option value="Equity_Forge_Holding.html">HOLDING STOCKS — open hub</option>
+    </optgroup>
+    <optgroup label="CANDIDATE (4 — no position)">
+      <option value="Equity_Forge_Candidate.html">CANDIDATE STOCKS — open hub</option>
+    </optgroup>
+    <optgroup label="ETF (4 — no position)">
+      <option value="Equity_Forge_ETF.html">ETF CANDIDATES — open hub</option>
+    </optgroup>
+  </select>
+  <a class="home" href="../Portfolio_Plan.html">📊 Portfolio Plan</a>
+</nav>
+
+<div class="viewbox"><div class="vh">Hub — The View (plain English)</div>
+<ul>
+<li class="imp">Two axes, don't mix them: <b>Status</b> (personal — <span class="stb st-hold">HOLDING</span> invested monthly vs <span class="stb st-cand">CANDIDATE</span> under analysis, no position) and <b>Verdict</b> (score 0–10 → ACCUMULATE / WATCHLIST / AVOID). Pick a category below to see only those stocks.</li>
+<li>Prices are the <b>05-Nov-2026 close</b>. Verdicts are this month's decisions and stay fixed until the next review.</li>
+<li>Monthly run <b>05-Nov-2026</b> complete: <b>15</b> tracked names across 3 categories — <span class="stb st-hold">7 HOLDING</span> (invested monthly), <span class="stb st-cand">8 CANDIDATE</span> (no position, under analysis) of which <span class="capb">ETF</span> 4.</li>
+<li>Two scores trimmed this run: <b>ITC 7.2 → 7.1</b> (02-Nov Q2: second straight margin miss) and <b>JIO 7.1 → 6.9</b> (listed 28-Oct at ~42x FY26). All other 13 scores re-affirmed. See the category hubs for per-stock decisions.</li>
+</ul>
+</div>
+
+<div class="cat-grid">
+  <a class="cat-card" href="Equity_Forge_Holding.html">
+    <span class="mod">Category · Holding</span>
+    <h2>Holding Stocks</h2>
+    <div class="sub">Already invested monthly — SIP continues or pauses per verdict</div>
+    <div class="cat-stats">
+      <b>7 stocks</b> · invested monthly
+      <br><span class="pill p-g">4 ACCUMULATE</span> · <span class="pill p-y">2 WATCHLIST</span> · <span class="pill p-r">1 AVOID</span>
+    </div>
+    <div class="cta">Open Holding hub →</div>
+  </a>
+
+  <a class="cat-card" href="Equity_Forge_Candidate.html">
+    <span class="mod">Category · Candidate</span>
+    <h2>Candidate Stocks</h2>
+    <div class="sub">Under analysis — no position, entry only per plan</div>
+    <div class="cat-stats">
+      <b>4 stocks</b> · no position
+      <br><span class="pill p-g">3 ACCUMULATE</span> · <span class="pill p-y">1 WATCHLIST</span>
+    </div>
+    <div class="cta">Open Candidate hub →</div>
+  </a>
+
+  <a class="cat-card" href="Equity_Forge_ETF.html">
+    <span class="mod">Category · ETF</span>
+    <h2>ETF Candidates</h2>
+    <div class="sub">Exchange-traded funds — no position, entry per plan</div>
+    <div class="cat-stats">
+      <b>4 ETFs</b> · no position
+      <br><span class="pill p-g">3 ACCUMULATE</span> · <span class="pill p-y">1 WATCHLIST</span>
+    </div>
+    <div class="cta">Open ETF hub →</div>
+  </a>
+</div>
+
+<p class="src">Each category hub has its own Stocks tab, Rankings, Key News and Glossary. Holdings-only hubs also show Dashboard + Transactions. Run history: see the global <a href="../Ledger.html">Ledger</a> — Equity Research tab. Not investment advice.</p>
+</div>
+
+<script>
+document.getElementById('stockSel').addEventListener('change',function(){if(this.value){location.href=this.value}});
+</script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InvestIQ — Run Type Taxonomy</title>
+<style>
+:root{--bg:#0f1420;--panel:#161d2e;--panel2:#1c2438;--ink:#e8ecf5;--muted:#9aa7bd;--line:#2a3450;--acc:#4da3ff;--good:#2ecc8f;--warn:#f5b83d;--bad:#ff6b6b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:14px}
+.wrap{max-width:1080px;margin:0 auto;padding:34px 22px}
+a{color:var(--acc);text-decoration:none;font-weight:600}
+a:hover{text-decoration:underline}
+h1{margin:0 0 12px;font-size:28px;letter-spacing:.3px}
+h2{margin:20px 0 8px;font-size:20px;color:var(--acc)}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-size:13px}
+th{background:var(--panel2);color:#a8d1ff;font-size:12.4px;text-align:left;text-transform:uppercase}
+tr:nth-child(even) td{background:var(--panel2)}
+.empty{color:var(--muted);font-style:italic}
+footer{margin-top:24px;border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:12.4px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Run Type Taxonomy</h1>
+
+<p class="empty">This page defines every kind of research run that can be logged in the <a href="Ledger.html">Global Ledger</a>. It is a reference — not a live page. Approve the contents below, and the investing agents (equity-analyst, mutual-fund-analyst) will be updated to emit the correct run-type codes.</p>
+
+<h2>1. Equity Research — Run Types</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Task</th>
+      <th>Category / Status</th>
+      <th>Run Type</th>
+      <th>Description</th>
+      <th>Ledger entry kind</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>Task A</td><td>Holding (already invests monthly)</td><td>Build new report</td><td>Create a fresh equity research report from template; score, verdict, journal entry #1; register in hub; wire into holdings flow.</td><td>Setup</td></tr>
+    <tr><td>Task A</td><td>Candidate (under analysis, no position)</td><td>Build new report</td><td>Same as Holding build, but header badge = CANDIDATE; Entry Plan card in tab0; no Position status card.</td><td>Setup</td></tr>
+    <tr><td>Task B</td><td>Any (Holding or Candidate)</td><td>Monthly run (28th→2nd)</td><td>Refresh CMP per stock; re-read news/results; re-affirm or change verdict & score; append dated row to journal; update hub cards; refresh holdings numbers (add month's trades).</td><td>Monthly</td></tr>
+    <tr><td>Task B</td><td>Any</td><td>CMP update only</td><td>Pull latest close/price-date per stock; append CMP row to hub CMP Updates timeline; refresh hub Dashboard + Transactions + tab0 Position cards (P&L recomputes from new CMPS). No score/verdict/news changes.</td><td>CMP</td></tr>
+    <tr><td>Task B</td><td>Any</td><td>Latest news / results</td><td>Pull new quarterly data, concall transcripts, exchange announcements into the report sections (valuation, profits, etc.). Do NOT re-score unless verdict changes.</td><td>News</td></tr>
+    <tr><td>Task B</td><td>Any</td><td>Transaction update</td><td>Add/edit a trade in Equity\Holding_stocks.xlsx Sheet1; rebuild Calc sheet with `holdings_calc.py --write-calc`; `write_html.py` recomputes all generated blocks.</td><td>Trade</td></tr>
+    <tr><td>Task B</td><td>Any</td><td>Portfolio-status change</td><td>Holding → Candidate or Candidate → Holding. Update header badge, tab0 card chip, hub option code (3rd pipe field), decision-line wording. Record in journal decision text. Never retro-active.</td><td>Status</td></tr>
+    <tr><td>Task C</td><td>Any</td><td>CMP / P&L / holdings refresh</td><td>Price-only: pull latest CMP + date per stock; update `PRICE_DATE` + `CMPS` in holdings_calc.py; `write_html.py` recomputes current value/P&L on all pages. No score/verdict/news changes. Append CMP row to hub CMP Updates timeline.</td><td>CMP</td></tr>
+    <tr><td>Task C</td><td>Any</td><td>New trade entry</td><td>User reports a trade; enter in Holding_stocks.xlsx Sheet1; then `holdings_calc.py --write-calc` + `write_html.py` only if a new stock needs a Calc row.</td><td>Trade</td></tr>
+    <tr><td>Setup</td><td>—</td><td>Config change</td><td>Update `PRICE_DATE`, `CMPS`, `STOCK_MAP`, `HUB_ORDER` in holdings_calc.py; add a new stock to the hub `#stockSel`; add a new fund to MF hub; rename a tab label.</td><td>Setup</td></tr>
+  </tbody>
+</table>
+
+<h2>2. Mutual Fund Research — Run Types</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Task</th>
+      <th>Category / Status</th>
+      <th>Run Type</th>
+      <th>Description</th>
+      <th>Ledger entry kind</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>Task A</td><td>Holding (already invests via SIP)</td><td>Build new fund report</td><td>Create a fresh MF research report from template; pull NAV/returns/portfolio from Value Research Online; score three verdicts (Fund Quality / SIP Outcome / Investor Action); register in hub; enter opening ledger rows in MF_Holdings.xlsx.</td><td>Setup</td></tr>
+    <tr><td>Task A</td><td>Candidate (new fund under analysis)</td><td>Build new fund report</td><td>Same as Holding build, but header badge = CANDIDATE; no Position Status card with live figures; Entry Plan card in tab0.</td><td>Setup</td></tr>
+    <tr><td>Task B</td><td>Any (Holding or Candidate)</td><td>Monthly run (28th→2nd)</td><td>Refresh NAV per fund; re-read news/results; RE-PICK peers; re-score the 9 sections; re-rank tabP/tabR; append a dated journal row to the fund's tab9 journal; update hub cards; refresh SIP ledger figures (NAV, P&L, XIRR) from new NAV.</td><td>Monthly</td></tr>
+    <tr><td>Task B</td><td>Any</td><td>CMP / NAV update only</td><td>Pull latest NAV + date per fund; append NAV row to hub CMP Updates timeline (if the user decided the CMP Updates journal grows on every run); refresh hub Dashboard + Transactions + tab0 Position Status card (P&L recomputes from new NAV). No re-score.</td><td>NAV</td></tr>
+    <tr><td>Task B</td><td>Any</td><td>Latest news / results</td><td>Pull new NAV, exit-load, expense-ratio, AUM, peer data from VRO; inject into the 9-section scorecard and the three verdict cards. May change verdict bands.</td><td>News</td></tr>
+    <tr><td>Task B</td><td>Any</td><td>Transaction / SIP update</td><td>Add a SIP trade / redemption in MutualFunds\MF_Holdings.xlsx Sheet1; rebuild the ledger with `holdings_calc.py` (if using the equity-style scripts; MF uses its own flow); refresh Position Status card figures.</td><td>SIP</td></tr>
+    <tr><td>Task B</td><td>Any</td><td>Portfolio-status change</td><td>Holding → Candidate or Candidate → Holding. Update header badge, tab0 card chip, hub option code (3rd pipe field). Record in journal decision text. Never retro-active.</td><td>Status</td></tr>
+    <tr><td>Task C</td><td>Any</td><td>NAV / P&L / holdings refresh</td><td>Price-only (for MF, NAV-only): pull latest NAV + date per fund from VRO; update config; refresh Position Status card (current value, P&L recompute from new NAV). Append NAV row to hub CMP Updates timeline (if enabled). No re-score, no verdict changes.</td><td>NAV</td></tr>
+    <tr><td>Task C</td><td>Any</td><td>New SIP / redemption</td><td>User reports a SIP contribution or redemption in MF_Holdings.xlsx; refresh the ledger workbook; refresh Position Status card.</td><td>SIP</td></tr>
+    <tr><td>Setup</td><td>—</td><td>Config change</td><td>Update fund list, NAV source config, peer indices, benchmark indices; add a new fund to the hub `#fundSel`; add a new stock to equity hub `#stockSel`; rename a tab label.</td><td>Setup</td></tr>
+  </tbody>
+</table>
+
+<h2>3. Run-Type Code Guide (for the Ledger <code>kind</code> column)</h2>
+<table>
+  <thead>
+    <tr><th>Code</th><th>Meaning</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Setup</td><td>Structure / tooling / config change (new stock/fund, tab rename, script config update).</td></tr>
+    <tr><td>Monthly</td><td>Full month-end cycle (Task B): scores, verdicts, news, journal row, holdings refresh.</td></tr>
+    <tr><td>CMP</td><td>Price / NAV only (Task C or Task B sub-step): latest close/NAV date; no score/verdict/news changes.</td></tr>
+    <tr><td>News</td><td>New data pulled: quarterly results, concall, announcements, VRO pulls — may or may not trigger a re-score.</td></tr>
+    <tr><td>Trade</td><td>New trade entered: equity trade in Holding_stocks.xlsx or MF SIP/trade in MF_Holdings.xlsx.</td></tr>
+    <tr><td>Status</td><td>Portfolio-status change: Holding ↔ Candidate. Affects badges, header chips, option codes.</td></tr>
+  </tbody>
+</table>
+
+<div class="rules">
+  <b>How to log a run:</b> when any agent finishes a job, it appends ONE row to the matching tab in <code>Ledger.html</code>. The row format is <b>dd-Mmm-yyyy | RunType | Description</b>. Keep the <b>kind</b> code from the guide above; the description is 1–2 factual sentences: what ran, which stocks/funds it touched, and the outcome. Never edit a row once written.
+</div>
+
+<footer>
+  InvestIQ — Run Type Taxonomy. Approve the contents below, then the agents will be updated.
+</footer>
+
+</div>
+</body>
+</html>
